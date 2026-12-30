@@ -53,6 +53,16 @@
   });
   document.addEventListener('submit', e => { if (!e.defaultPrevented) stay(); });
 
+  // Preview note: stays closed for the rest of the visit once someone closes it
+  const soon = document.querySelector('.soon');
+  if (soon) {
+    try { if (sessionStorage.getItem('zohra-note')) soon.remove(); } catch (e) { /* show it */ }
+    soon.querySelector('button').addEventListener('click', () => {
+      soon.style.animation = 'none'; soon.offsetWidth; soon.classList.add('shut');
+      try { sessionStorage.setItem('zohra-note', '1'); } catch (e) { /* it will show again on the next page */ }
+    });
+  }
+
   // Phone menu
   const setMenu = open => {
     nav.classList.toggle('open', open);
